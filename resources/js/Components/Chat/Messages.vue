@@ -1,7 +1,27 @@
 <script setup>
 import { useMessagesStore } from '@/Store/useMessagesStore';
+import { useIntersectionObserver } from '@vueuse/core';
+import { ref } from 'vue';
+
+const target = ref(null);
+
+const props = defineProps({
+    room: {
+        type: Object,
+        required: true,
+    }
+});
 
 const messagesStore = useMessagesStore();
+
+const { stop } = useIntersectionObserver(
+    target,
+    ([{ isIntersecting }], observerElements) => {
+        if (isIntersecting && messagesStore.getIsLoaded) {
+            messagesStore.fetchPreviousMessages(props.room.data.slug);
+        }
+    },
+);
 </script>
 
 <template>
@@ -52,6 +72,7 @@ const messagesStore = useMessagesStore();
                 </p>
             </div>
             <!-- END  Messages Received -->
+            <div ref="target" class="tanslate-y-20 bg-blue-600">----------</div>
         </div>
     </main>
 </template>
