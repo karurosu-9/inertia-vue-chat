@@ -36,7 +36,7 @@ messagesStore.fetchMessages(props.room.data.slug);
                 <!-- END Page Header -->
 
                 <!-- Page Content -->
-                <Messages />
+                <Messages v-bind:room="room" />
                 <!-- END Page Content -->
 
                 <!-- Page Footer -->
