@@ -15,6 +15,10 @@ const props = defineProps({
 
 const messagesStore = useMessagesStore();
 
+const storeMessage = (payload) => {
+    messagesStore.storeMessage(props.room.data.slug, payload)
+}
+
 // チャットルームを開いた際に、そのルームに紐づくコメントを全て取得し、messagesStoreのmessages[]に保存する
 messagesStore.fetchMessages(props.room.data.slug);
 </script>
@@ -40,7 +44,7 @@ messagesStore.fetchMessages(props.room.data.slug);
                 <!-- END Page Content -->
 
                 <!-- Page Footer -->
-                <Footer />
+                <Footer v-on:valid="storeMessage({content: $event})"/>
                 <!-- END Page Footer -->
             </div>
             <!-- END Page Container -->
